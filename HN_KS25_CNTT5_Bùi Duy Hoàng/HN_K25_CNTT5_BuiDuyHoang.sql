@@ -1,30 +1,55 @@
-create database ShopManager;
-use ShopManager;
+CREATE DATABASE ShopManager;
+USE ShopManager;
 
-create table Categories (
-	category_id int primary key auto_increment,
-	category_name varchar(255) not null 
+CREATE TABLE Categories (
+	category_id INT PRIMARY KEY AUTO_INCREMENT,
+    category_name VARCHAR(255) NOT NULL
 );
 
-create table Products (
-	product_id int primary key auto_increment,
-	product_name varchar(255) not null,
-	price decimal(10,2) not null check(price >= 0 ),
-	stock int check(stock >= 0 ),
-	category_id int not null,
-	foreign key ( category_id ) references Categories (category_id)
+CREATE TABLE Products (
+	product_id INT PRIMARY KEY AUTO_INCREMENT,
+	product_name VARCHAR(255) NOT NULL,
+	price DECIMAL(10,2) NOT NULL CHECK(price > 0),
+	stock INT NOT NULL CHECK(stock >= 0),
+	category_id INT NOT NULL,
+    FOREIGN KEY (category_id) REFERENCES Categories(category_id)
 );
 
- insert into Categories ( category_name )
- values 
- ( N'Điện tử'),
- ( N'Thời trang');
- 
- insert into Products(product_name , price , stock , category_id)
- values
- (N'iPhone 15'),
- (25000000 ),
- (10),
- (1);
- 
- 
+INSERT INTO Categories (category_name)
+VALUES 
+(N'Điện tử'),
+(N'Thời trang');
+
+-- Chèn dữ liệu vào Products
+INSERT INTO Products (product_name, price, stock, category_id)
+VALUES
+(N'iPhone 15', 25000000, 10, 1),
+(N'Samsung S23', 20000000, 5, 1),
+(N'Áo sơ mi nam', 500000, 50, 2),
+(N'Giày thể thao', 1200000, 20, 2);
+
+UPDATE Products
+SET price = 26000000
+WHERE product_id = 1;
+
+UPDATE Products
+SET stock = stock + 10
+WHERE category_id = 1;
+
+DELETE FROM Products WHERE product_id = 4;
+
+DELETE FROM Products WHERE price < 1000000;
+
+SELECT * FROM Products;
+
+SELECT * FROM Products 
+WHERE stock > 15;
+
+SELECT * FROM Products
+WHERE 1000000 < price AND price < 25000000;
+
+SELECT * FROM Products 
+WHERE NOT(product_name = 'iPhone 15') AND stock > 0;
+
+SELECT * FROM Products
+WHERE NOT(category_id = 1) AND price > 500000
